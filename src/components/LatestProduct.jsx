@@ -6,13 +6,14 @@ const LatestProduct = () => {
   const [flowers, setFlowers] = useState([]);
   useEffect(() => {
     const loadData = async () => {
-      const res = await fetch("http://localhost:5000/flowers");
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/latest-flowers`
+      );
       const user = await res.json();
       setFlowers(user);
     };
     loadData();
   }, []);
-  // console.log(flowers);
   return (
     <div>
       <div className="text-center mb-6">

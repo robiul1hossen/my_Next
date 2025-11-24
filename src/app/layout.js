@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/utils/authOptions";
 import { UserProvider } from "@/context/authContext";
-// import { UserProvider } from "../context/UserContext";
+import { ToastContainer, toast } from "react-toastify";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,14 +25,17 @@ export const metadata = {
 export default async function RootLayout({ children }) {
   const session = await getServerSession(authOptions);
   return (
-    <html lang="en">
+    <html lang="en" data-theme="light">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <div className="max-w-6xl mx-auto">
-          <Navbar session={session} />
-          <UserProvider initialUser={session?.user}>{children}</UserProvider>
-          <Footer />
+        <div className="bg-[#FAF8F1]">
+          <div className="max-w-6xl mx-auto">
+            <Navbar session={session} />
+            <UserProvider initialUser={session?.user}>{children}</UserProvider>
+            <Footer />
+          </div>
         </div>
+        <ToastContainer />
       </body>
     </html>
   );

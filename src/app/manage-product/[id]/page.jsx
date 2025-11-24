@@ -11,7 +11,9 @@ const Page = () => {
   const [flower, setFlower] = useState({});
   useEffect(() => {
     const loadData = async () => {
-      const res = await fetch(`http://localhost:5000/flowers/${id}`);
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/flowers/${id}`
+      );
       const data = await res.json();
       setFlower(data);
     };
@@ -27,7 +29,7 @@ const Page = () => {
 
   const handleManageProduct = (data) => {
     // console.log(data);
-    fetch(`http://localhost:5000/my-flower/${id}`, {
+    fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/my-flower/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),

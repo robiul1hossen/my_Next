@@ -1,29 +1,28 @@
 "use client";
 import FlowerCard from "@/components/FlowerCard";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 const Page = () => {
   const [flowers, setFlowers] = useState([]);
   const [text, setText] = useState("");
-  const [filteredFlowers, setFilteredFlowers] = useState([]);
+  // const [filteredFlowers, setFilteredFlowers] = useState([]);
   useEffect(() => {
     const loadData = async () => {
-      const res = await fetch("http://localhost:5000/all-flowers");
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/all-flowers`
+      );
       const allFlowers = await res.json();
       setFlowers(allFlowers);
-      setFilteredFlowers(allFlowers);
+      // setFilteredFlowers(allFlowers);
     };
     loadData();
   }, []);
 
-  useEffect(() => {
-    // console.log(text);
-    const searchedFlowers = flowers.filter((flower) =>
+  const filteredFlowers = useMemo(() => {
+    return flowers.filter((flower) =>
       flower.name.toLowerCase().includes(text.toLowerCase())
     );
-    setFilteredFlowers(searchedFlowers);
-  }, [flowers, text, setFilteredFlowers]);
-  // console.log(flowers);
+  }, [flowers, text]);
   return (
     <div>
       <div className="text-center mb-6">

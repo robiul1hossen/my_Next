@@ -1,12 +1,15 @@
 import Banner from "@/components/Banner";
+import CustomerReview from "@/components/CustomerReview";
 import LatestProduct from "@/components/LatestProduct";
-import Image from "next/image";
+import TopRatedProduct from "@/components/TopRatedProduct";
 
-export default function Home() {
+export default async function Home() {
   return (
     <div>
       <Banner />
+      <TopRatedProduct />
       <LatestProduct />
+      <CustomerReview />
     </div>
   );
 }

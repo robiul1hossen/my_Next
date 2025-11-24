@@ -9,5 +9,5 @@ export default withAuth({
 });
 
 export const config = {
-  matcher: ["/add-product", "/manage-product"],
+  matcher: ["/add-product", "/manage-product", "/all-product/:path"],
 };

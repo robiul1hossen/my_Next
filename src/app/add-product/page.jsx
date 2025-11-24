@@ -1,29 +1,37 @@
 "use client";
+import { useUser } from "@/context/authContext";
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 
 const Page = () => {
+  const { user } = useUser();
   const {
     register,
     handleSubmit,
     formState: { errors },
+    reset,
   } = useForm();
   const handleAddProduct = async (data) => {
     // console.log(data);
     data.price = Number(data.price);
     data.rating = Number(data.rating);
     data.stock = Number(data.stock);
+    data.createdAt = new Date().toISOString();
 
-    const res = await fetch(`http://localhost:5000/add-flowers`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_BACKEND_URL}/add-flowers`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      }
+    );
     const flowerData = await res.json();
     console.log(flowerData.insertedId);
     if (flowerData.insertedId) {
       toast.success("Flower Added Successful");
+      reset();
     }
   };
   return (
@@ -31,11 +39,11 @@ const Page = () => {
       <form onSubmit={handleSubmit(handleAddProduct)}>
         <fieldset className="fieldset grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 px-3">
           <div className="flex flex-col">
-            <label className="label">Name</label>
+            <label className="label">Flower Name</label>
             <input
               type="text"
               className="input outline-none w-full"
-              placeholder="Your Name"
+              placeholder="Flower Name"
               {...register("name", { required: true })}
             />
             {errors.name && (
@@ -83,6 +91,8 @@ const Page = () => {
             <label className="label">Seller Name</label>
             <input
               type="text"
+              defaultValue={user?.name}
+              readOnly
               className="input outline-none w-full"
               placeholder="Seller Name"
               {...register("sellerName", { required: true })}
@@ -97,6 +107,8 @@ const Page = () => {
             <label className="label">Seller Email</label>
             <input
               type="email"
+              defaultValue={user?.email}
+              readOnly
               className="input outline-none w-full"
               placeholder="Seller Email"
               {...register("sellerEmail", { required: true })}

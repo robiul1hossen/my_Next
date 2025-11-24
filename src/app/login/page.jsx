@@ -14,7 +14,7 @@ const Page = () => {
     // console.log(data);
   };
   return (
-    <div className="flex justify-center items-center gap-10">
+    <div className="flex flex-col-reverse md:flex-row justify-center items-center gap-10">
       <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
         <div className="card-body">
           <h2 className="text-3xl font-bold text-center">Login Now!</h2>
@@ -54,11 +54,11 @@ const Page = () => {
               </button>
             </fieldset>
           </form>
-          <div className="flex gap-4 items-center mt-3">
+          <div className="flex gap-1 items-center mt-3">
             <button
               onClick={() =>
                 signIn("google", {
-                  callbackUrl: "http://localhost:3000",
+                  callbackUrl: "https://my-next-client.vercel.app",
                 })
               }
               name="action"
@@ -91,7 +91,7 @@ const Page = () => {
             <button
               onClick={() =>
                 signIn("github", {
-                  callbackUrl: "http://localhost:3000",
+                  callbackUrl: "https://my-next-client.vercel.app",
                 })
               }
               className="btn bg-black text-white border-black">

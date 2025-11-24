@@ -11,40 +11,13 @@ const Page = () => {
   const { user } = useUser();
   const [myFlowers, setMyFlowers] = useState([]);
   useEffect(() => {
-    fetch(`http://localhost:5000/my-flowers?email=${user?.email}`)
+    fetch(
+      `${process.env.NEXT_PUBLIC_BACKEND_URL}/my-flowers?email=${user?.email}`
+    )
       .then((res) => res.json())
       .then((data) => setMyFlowers(data));
   }, [user]);
-  //   console.log(myFlowers);
-  // const handleDelete = async (id) => {
-  //   Swal.fire({
-  //     title: "Are you sure?",
-  //     text: "You won't be able to revert this!",
-  //     icon: "warning",
-  //     showCancelButton: true,
-  //     confirmButtonColor: "#3085d6",
-  //     cancelButtonColor: "#d33",
-  //     confirmButtonText: "Yes, delete it!",
-  //   }).then((result) => {
-  //     if (result.isConfirmed) {
-  //       Swal.fire({
-  //         title: "Deleted!",
-  //         text: "Your file has been deleted.",
-  //         icon: "success",
-  //       });
-  //     }
-  //   });
 
-  //   const res = await fetch(`http://localhost:5000/my-flower/${id}`, {
-  //     method: "DELETE",
-  //   });
-  //   const data = await res.json();
-  //   if (res.ok) {
-  //     setMyFlowers((prev) => prev.filter((item) => item._id !== id));
-  //   } else {
-  //     alert("Delete failed: " + data.message);
-  //   }
-  // };
   const handleDelete = async (id) => {
     Swal.fire({
       title: "Are you sure?",
@@ -57,9 +30,12 @@ const Page = () => {
     }).then(async (result) => {
       if (result.isConfirmed) {
         // 1️⃣ Call backend DELETE API
-        const res = await fetch(`http://localhost:5000/my-flower/${id}`, {
-          method: "DELETE",
-        });
+        const res = await fetch(
+          `${process.env.NEXT_PUBLIC_BACKEND_URL}/my-flower/${id}`,
+          {
+            method: "DELETE",
+          }
+        );
         const data = await res.json();
 
         if (res.ok) {

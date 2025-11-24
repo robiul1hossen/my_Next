@@ -8,7 +8,9 @@ const Page = () => {
   const [flower, setFlower] = useState({});
   useEffect(() => {
     const loadData = async () => {
-      const res = await fetch(`http://localhost:5000/flowers/${productId}`);
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/flowers/${productId}`
+      );
       const data = await res.json();
       setFlower(data);
     };
